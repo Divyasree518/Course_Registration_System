@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseHub - Online Course Registration</title>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+    /* Enhanced Navbar */
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 7%;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    nav h2 {
+        margin: 0;
+        color: #2563eb;
+        font-size: 26px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    nav h2:hover {
+        color: #7c3aed;
+        transform: scale(1.05);
+    }
+
+    nav div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    nav a {
+        position: relative;
+        text-decoration: none;
+        color: #334155;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    /* Hover background */
+
+    nav a:hover {
+        color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+    }
+
+    /* Animated underline */
+
+    nav a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 4px;
+        width: 0;
+        height: 2px;
+        background: #2563eb;
+        border-radius: 5px;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+        width: 55%;
+    }
+
+    /* Register button */
+
+    nav a[href*="register"] {
+        background: #2563eb;
+        color: white;
+        padding: 10px 20px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    nav a[href*="register"]:hover {
+        background: #7c3aed;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(124, 58, 237, 0.3);
+    }
+
+    nav a[href*="register"]::after {
+        display: none;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+        nav {
+            padding: 15px 5%;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav div {
+            gap: 3px;
+        }
+
+        nav a {
+            padding: 8px 9px;
+            font-size: 14px;
+        }
+
+        nav a[href*="register"] {
+            padding: 8px 12px;
+        }
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<nav>
+    <h2>CourseHub</h2>
+
+
+<div>
+    <a href="/">Home</a>
+    <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('admin') }}">Admin</a>
+</div>
+
+
+</nav>
+
+<section class="hero">
+
+
+<span class="hero-badge">LEARN • GROW • SUCCEED</span>
+
+<h1>
+    Learn New Skills.<br>
+    Build Your Future.
+</h1>
+
+<p>
+    Explore professional courses, develop new skills,
+    and take the next step toward your career.
+</p>
+
+<a href="{{ url_for('register') }}" class="btn hero-btn">
+    Register Now
+</a>
+
+
+</section>
+
+<section class="courses">
+
+```
+<h2>Explore Our Courses</h2>
+
+<p class="section-description">
+    Choose a course and start learning today.
+</p>
+
+
+<div class="course-container">
+
+    <div class="course-card">
+
+        <div class="course-icon">🐍</div>
+
+        <h3>Python Programming</h3>
+
+        <p>
+            Learn Python from the basics and build
+            powerful applications.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Enroll Now
+        </a>
+
+    </div>
+
+
+    <div class="course-card">
+
+        <div class="course-icon">🌐</div>
+
+        <h3>Web Development</h3>
+
+        <p>
+            Learn HTML, CSS and JavaScript to create
+            modern websites.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Enroll Now
+        </a>
+
+    </div>
+
+
+    <div class="course-card">
+
+        <div class="course-icon">📊</div>
+
+        <h3>Data Analytics</h3>
+
+        <p>
+            Learn data analysis, visualization and
+            business intelligence.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Enroll Now
+        </a>
+
+    </div>
+
+
+    <div class="course-card">
+
+        <div class="course-icon">🤖</div>
+
+        <h3>Machine Learning</h3>
+
+        <p>
+            Understand machine learning concepts and
+            build intelligent models.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Enroll Now
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="why-section">
+
+
+<h2>Why Choose CourseHub?</h2>
+
+<div class="features">
+
+    <div class="feature">
+        <div>📚</div>
+        <h3>Quality Courses</h3>
+        <p>
+            Learn useful and practical skills.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div>🚀</div>
+        <h3>Build Your Skills</h3>
+        <p>
+            Improve your technical knowledge.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div>🎯</div>
+        <h3>Career Focused</h3>
+        <p>
+            Prepare yourself for future opportunities.
+        </p>
+    </div>
+
+</div>
+
+
+</section>
+
+<footer>
+    <p>© 2026 CourseHub. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

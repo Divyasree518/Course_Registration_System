@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful - CourseHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>CourseHub</h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('admin') }}">Admin</a>
+        </div>
+    </nav>
+
+
+    <div class="form-container success-container">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Registration Successful!</h1>
+
+        <p>
+            Your course registration has been successfully
+            submitted.
+        </p>
+
+        <p>
+            Thank you for choosing CourseHub.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="btn">
+            Back to Home
+        </a>
+
+        <a href="{{ url_for('register') }}" class="btn secondary-btn">
+            Register Another Student
+        </a>
+
+    </div>
+
+
+    <footer>
+        <p>© 2026 CourseHub. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
